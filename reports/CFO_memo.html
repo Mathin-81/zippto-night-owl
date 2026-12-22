@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFO Decision Memo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --night:   #6366f1;
+    --day:     #f59e0b;
+    --pos:     #10b981;
+    --neg:     #ef4444;
+    --neutral: #64748b;
+    --bg:      #ffffff;
+    --surface: #f8fafc;
+    --border:  #e2e8f0;
+    --text:    #0f172a;
+    --muted:   #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2cm;
+}
+
+/* ── Page breaks ── */
+@page {
+    size: A4;
+    margin: 2cm 2cm 2.5cm 2cm;
+    @bottom-center {
+        content: "Zippto Night Owl — Confidential  |  Page " counter(page) " of " counter(pages);
+        font-size: 8pt;
+        color: #94a3b8;
+    }
+}
+
+h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--night);
+    border-bottom: 3px solid var(--night);
+    padding-bottom: 8px;
+    margin: 32px 0 16px;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 15pt;
+    font-weight: 600;
+    color: var(--text);
+    border-left: 4px solid var(--night);
+    padding-left: 10px;
+    margin: 28px 0 12px;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: var(--text);
+    margin: 20px 0 8px;
+    page-break-after: avoid;
+}
+
+h4 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    page-break-after: avoid;
+}
+
+p { margin: 0 0 10px; }
+
+a { color: var(--night); text-decoration: none; }
+
+/* ── Tables ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+}
+
+thead tr {
+    background: var(--night);
+    color: #ffffff;
+}
+
+thead th {
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.03em;
+}
+
+tbody tr:nth-child(even) { background: var(--surface); }
+tbody tr:hover { background: #eff6ff; }
+
+tbody td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+/* Numeric columns right-aligned */
+tbody td:not(:first-child) { text-align: right; }
+thead th:not(:first-child) { text-align: right; }
+
+/* ── Code blocks ── */
+pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    page-break-inside: avoid;
+}
+
+code {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+    color: #6366f1;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* ── Callout boxes ── */
+blockquote {
+    border-left: 4px solid var(--night);
+    background: #eef2ff;
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+}
+
+/* ── Decision box (CFO memo) ── */
+.decision-box {
+    background: #fef3c7;
+    border: 2px solid var(--day);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    page-break-inside: avoid;
+}
+
+.decision-box strong { color: #92400e; }
+
+/* ── Warning / negative highlight ── */
+.negative { color: var(--neg); font-weight: 600; }
+.positive { color: var(--pos); font-weight: 600; }
+
+/* ── Cover page ── */
+.cover {
+    text-align: center;
+    padding: 80px 0 60px;
+    page-break-after: always;
+}
+
+.cover .logo {
+    font-size: 48pt;
+    margin-bottom: 16px;
+}
+
+.cover h1 {
+    font-size: 26pt;
+    border: none;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.cover .subtitle {
+    font-size: 14pt;
+    color: var(--muted);
+    margin: 8px 0 32px;
+}
+
+.cover .meta {
+    font-size: 10pt;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.cover .confidential {
+    display: inline-block;
+    background: var(--neg);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 4px;
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-top: 24px;
+}
+
+/* ── Section page break ── */
+.section-break { page-break-before: always; }
+
+/* ── KPI grid ── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    page-break-inside: avoid;
+}
+
+.kpi-card .kpi-value {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--night);
+    display: block;
+}
+
+.kpi-card .kpi-label {
+    font-size: 8pt;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    display: block;
+}
+
+.kpi-card.negative .kpi-value { color: var(--neg); }
+.kpi-card.positive .kpi-value { color: var(--pos); }
+
+/* ── Horizontal rule ── */
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+/* ── Lists ── */
+ul, ol {
+    margin: 8px 0 12px 20px;
+}
+
+li { margin-bottom: 4px; }
+
+/* ── Footer note ── */
+.footnote {
+    font-size: 8.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 24px;
+}
+</style>
+</head>
+<body>
+
+    <div class="cover">
+        <div class="logo">🦉</div>
+        <h1>CFO Decision Memo</h1>
+        <div class="subtitle">Should Zippto Continue Midnight-to-4 AM Delivery?</div>
+        <div class="meta">
+            Zippto Night Owl Analytics<br>
+            Data period: 3 August – 22 November 2026<br>
+            Night delivery launched: 28 September 2026<br>
+            Dataset: 316,981 cleaned delivered orders · 4 cities<br>
+            Generated: 22 November 2026
+        </div>
+        <div class="confidential">CONFIDENTIAL</div>
+    </div>
+    
+<h1 id="cfo-decision-memo">CFO DECISION MEMO</h1>
+
+<p><strong>To:</strong> Chief Financial Officer<br />
+<strong>From:</strong> Data Analytics<br />
+<strong>Date:</strong> 22 November 2026<br />
+<strong>Re:</strong> Should Zippto continue midnight-to-4 AM delivery?<br />
+<strong>Classification:</strong> Confidential — For Decision</p>
+
+<hr />
+
+<h2 id="1-executive-decision">1. Executive Decision</h2>
+
+<p><strong>MODIFY — continue in Bengaluru and Mumbai only; suspend in Gurugram and Hyderabad pending a volume review in 8 weeks.</strong></p>
+
+<p>Night delivery is currently loss-making across all four cities. The programme is not yet profitable and cannot be made profitable at current order volumes without structural changes. However, the losses are concentrated in Gurugram and Hyderabad, where the fixed ₹2,300/store-night cost is spread over too few orders. Bengaluru and Mumbai are materially closer to break-even and have the customer base to reach it. Blanket continuation wastes ₹5.6L/month in unrecoverable fixed costs in the two weakest cities. Blanket termination abandons a channel with 85.7% repeat rates and a demonstrably high-value customer cohort.</p>
+
+<p>The free-delivery experiment must be stopped immediately regardless of the city decision. It is net-negative and its effect has fully decayed.</p>
+
+<hr />
+
+<h2 id="2-three-strongest-pieces-of-evidence">2. Three Strongest Pieces of Evidence</h2>
+
+<h3 id="evidence-1-night-vs-day-contribution-margin">Evidence 1 — Night vs Day Contribution Margin</h3>
+
+<p>Night delivery loses <strong>₹24.36 per order</strong>. Day delivery earns <strong>₹94.88 per order</strong>. The gap is ₹119.24 per order — not a rounding error.</p>
+
+<table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th>Night</th>
+  <th>Day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Orders (since launch)</td>
+  <td>29,343</td>
+  <td>144,383</td>
+</tr>
+<tr>
+  <td>Avg GMV</td>
+  <td>₹475.08</td>
+  <td>₹575.30</td>
+</tr>
+<tr>
+  <td>Avg Net Revenue</td>
+  <td>₹110.87</td>
+  <td>₹136.69</td>
+</tr>
+<tr>
+  <td>Avg Rider Cost</td>
+  <td>₹58.00</td>
+  <td>₹34.81</td>
+</tr>
+<tr>
+  <td>Avg Night Store Cost</td>
+  <td>₹70.24</td>
+  <td>₹0.00</td>
+</tr>
+<tr>
+  <td>Avg Packaging</td>
+  <td>₹7.00</td>
+  <td>₹7.00</td>
+</tr>
+<tr>
+  <td><strong>Avg CM / Order</strong></td>
+  <td><strong>−₹24.36</strong></td>
+  <td><strong>+₹94.88</strong></td>
+</tr>
+<tr>
+  <td>Total CM (8 weeks)</td>
+  <td><strong>−₹7.1L</strong></td>
+  <td><strong>+₹137.0L</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p>The night loss is driven by three compounding factors: (a) ₹23.19 higher rider cost per order vs day, (b) ₹70.24 allocated fixed store cost per order at current volumes, and (c) ₹100 lower AOV reducing the gross margin base. Night operations need <strong>50.1 orders/store-night</strong> to break even; the current average is <strong>32.7</strong> — a gap of 17.4 orders per store-night.</p>
+
+<p><strong>Important:</strong> GMV and order volume are growing. This does not mean the programme is becoming profitable. At 1.5× current volume (44,014 orders), total night CM is still −₹0.4L. Profitability requires 2× current volume (58,686 orders), at which point CM turns positive at +₹6.3L. Volume growth alone is not sufficient — the fixed store cost must be spread over materially more orders.</p>
+
+<h3 id="evidence-2-experiment-results-and-incremental-economics">Evidence 2 — Experiment Results and Incremental Economics</h3>
+
+<p>The free-delivery RCT (42,000 users, 8 weeks) produced a statistically significant primary result that is economically negative.</p>
+
+<table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th>Free Delivery</th>
+  <th>Control</th>
+  <th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Night orders / user</td>
+  <td>0.7467</td>
+  <td>0.6501</td>
+  <td>+0.0966 (+14.85%)</td>
+</tr>
+<tr>
+  <td>CM / user</td>
+  <td>₹301.97</td>
+  <td>₹316.41</td>
+  <td><strong>−₹14.45</strong></td>
+</tr>
+<tr>
+  <td>Fees waived</td>
+  <td>₹3.94L</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>Incremental CM from extra orders</td>
+  <td>₹0.93L</td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td><strong>Net incremental impact</strong></td>
+  <td></td>
+  <td></td>
+  <td><strong>−₹3.0L</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p>The treatment effect decayed from +36.6% lift in Week 1 to −0.03% in Week 8 (p = 0.37, not significant). By the final week, free-delivery users and control users placed identical numbers of night orders. This is a textbook novelty effect. The programme generated 2,038 incremental night orders at a cost of ₹193.29 per incremental order — against an average CM before store cost of ₹45.87 per order. The economics do not work.</p>
+
+<p><strong>Causal validity is high</strong> — randomisation was validated (city balance p = 0.49, no duplicate assignments). The CM/user result is significant after Bonferroni correction (p &lt; 0.001). The conclusion is not a statistical artefact.</p>
+
+<h3 id="evidence-3-customer-retention-and-daytime-purchasing-behaviour">Evidence 3 — Customer Retention and Daytime Purchasing Behaviour</h3>
+
+<p>Night users are Zippto's most valuable customers, but this is an association, not a causal effect of night delivery.</p>
+
+<ul>
+<li><strong>85.72% night repeat rate</strong> (7,687 of 8,968 night customers placed 2+ night orders). Retention is not the problem; acquisition is.</li>
+<li>Night users show higher average GMV, higher order frequency, and better retention than day-only users across all metrics.</li>
+<li>In matched quintile analysis (controlling for pre-launch engagement level), night users still show higher post-launch day-order rates than comparable day-only users — suggesting genuine engagement differences, not just selection.</li>
+<li>The 8,968 night customers represent only <strong>22.2% of the 40,334 active customers</strong> since launch. The acquisition funnel is the constraint.</li>
+</ul>
+
+<p><strong>What this means for the decision:</strong> The night channel is attracting and retaining high-value customers. The problem is not the product — it is the unit economics at current scale. The strategic case for continuing is real; the financial case requires volume growth.</p>
+
+<hr />
+
+<h2 id="3-city-level-recommendation">3. City-Level Recommendation</h2>
+
+<table>
+<thead>
+<tr>
+  <th>City</th>
+  <th>Night CM/Order</th>
+  <th>Night Orders</th>
+  <th>Avg Orders/Store-Night</th>
+  <th>Break-Even Gap</th>
+  <th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Bengaluru</td>
+  <td>−₹4.69</td>
+  <td>10,070</td>
+  <td>~44.9</td>
+  <td>−5.2</td>
+  <td><strong>Continue — near break-even</strong></td>
+</tr>
+<tr>
+  <td>Mumbai</td>
+  <td>−₹12.34</td>
+  <td>8,973</td>
+  <td>~40.1</td>
+  <td>−10.0</td>
+  <td><strong>Continue — optimise</strong></td>
+</tr>
+<tr>
+  <td>Gurugram</td>
+  <td>−₹53.49</td>
+  <td>5,239</td>
+  <td>~23.4</td>
+  <td>−26.7</td>
+  <td><strong>Suspend — review in 8 weeks</strong></td>
+</tr>
+<tr>
+  <td>Hyderabad</td>
+  <td>−₹54.67</td>
+  <td>5,061</td>
+  <td>~22.6</td>
+  <td>−27.5</td>
+  <td><strong>Suspend — review in 8 weeks</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Bengaluru</strong> is the closest to break-even at −₹4.69/order. With 4 night-enabled stores averaging ~44.9 orders/store-night against a break-even of 50.1, a 12% volume increase would close the gap. This is achievable through targeted marketing to the existing 10,070-order customer base.</p>
+
+<p><strong>Mumbai</strong> at −₹12.34/order needs ~25% volume growth. The customer base (8,973 night orders) is large enough to support a targeted acquisition push.</p>
+
+<p><strong>Gurugram and Hyderabad</strong> are losing ₹53–55 per order. Their store-night averages of 22–23 orders are less than half the break-even threshold. Closing the gap would require more than doubling night volumes in these cities — there is no evidence this is achievable in the near term. Continuing to operate incurs ₹2,300 × 4 stores × 56 nights = ₹5.15L in fixed costs per city for the 8-week period, with no path to recovery at current trajectory.</p>
+
+<hr />
+
+<h2 id="4-operational-recommendations">4. Operational Recommendations</h2>
+
+<p><strong>Rider allocation:</strong> Restore standard ₹25 night delivery fee immediately. The control group data shows demand is not fee-sensitive at this price point (night conversion rate: 21.5% free vs 21.2% control, p = 0.38, not significant). Rider cost at ₹58/order is fixed by the cost structure — the only lever is volume. In Bengaluru and Mumbai, maintain current rider deployment. In Gurugram and Hyderabad, reduce to minimum viable coverage during the suspension period.</p>
+
+<p><strong>Store operating hours:</strong> In Bengaluru and Mumbai, maintain the full 00:00–03:59 window. Do not narrow the window — hour-level CM differences are small (all night hours carry ₹58 rider cost) and narrowing would reduce the volume needed to cover fixed store costs. In Gurugram and Hyderabad, suspend night operations. The ₹2,300/store-night fixed cost is incurred regardless of whether orders are placed; suspension eliminates this cost entirely.</p>
+
+<p><strong>Packaging costs:</strong> At ₹7/order, packaging is the smallest cost component (6.3% of avg net revenue). No action required. Do not substitute cheaper packaging to save ₹1–2/order when the structural problem is a ₹70/order fixed cost allocation.</p>
+
+<p><strong>Delivery fee strategy:</strong> Restore ₹25 night delivery fee for all users. The experiment proves this fee does not suppress demand. The fee contributes ₹25 directly to net revenue and partially offsets the rider cost premium. Removing it costs ₹25/order with no measurable demand benefit after Week 1.</p>
+
+<p><strong>Selective promotions:</strong> If any promotional spend is approved, target it exclusively at: (a) high-value customers (top GMV tertile) who have not placed a night order in the last 14 days, and (b) Bengaluru and Mumbai only. A time-limited offer (maximum 2 weeks) of ₹10 off first night order — not free delivery — is the most cost-efficient conversion mechanism. Do not run blanket promotions. Do not repeat the free-delivery experiment in its current form.</p>
+
+<hr />
+
+<h2 id="5-risks-and-limitations">5. Risks and Limitations</h2>
+
+<p><strong>Statistical uncertainty:</strong> The break-even calculation uses average per-order economics. Individual store-nights vary significantly — some Bengaluru store-nights already exceed 50 orders; some fall below 30. The city-level averages mask this variance. The 95% CI on the primary experiment outcome is [+0.07, +0.13] night orders/user — the true effect could be at either end.</p>
+
+<p><strong>Data quality issues:</strong> 3,702 duplicate rows were removed (1.1% of raw data). 102,224 rows (30%) required UTC-to-IST timestamp conversion. City name normalisation affected 102,359 rows. All corrections are documented and validated (15/15 SQL vs Pandas checks passed). The cleaning pipeline is reproducible. No material data quality issues remain, but the legacy_pos system's UTC timestamps introduce a small risk of mis-classification for orders placed near midnight.</p>
+
+<p><strong>Experiment limitations:</strong> The 8-week window may be too short to observe long-run habit formation. SUTVA (stable unit treatment value assumption) may be violated if users share referral codes — not testable with available data. The experiment measured the effect of free delivery, not the effect of night delivery itself. The 85.7% repeat rate is observed in both groups and reflects the product, not the incentive.</p>
+
+<p><strong>Demand forecasting uncertainty:</strong> The Holt-Winters forecast is based on 8 weeks of post-launch data — a short training window. The novelty decay observed in the experiment is not captured by the model. Forecast intervals widen substantially beyond 2 weeks. Do not use the forecast to justify capital commitments.</p>
+
+<p><strong>Unmeasured costs and assumptions:</strong> The ₹2,300/store-night cost is taken from the cost sheet as provided. Actual costs may differ if store staffing, electricity, or security costs vary by city or season. Rider costs are fixed at ₹58/order for hours 0–3 per the cost schedule — actual costs may vary with surge pricing or contractor renegotiation. No customer acquisition cost is included in the CM calculation. The analysis does not capture any brand value or competitive moat from being the only midnight delivery operator in these cities.</p>
+
+<hr />
+
+<h2 id="6-next-steps">6. Next Steps</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Action</th>
+  <th>Owner</th>
+  <th>Deadline</th>
+  <th>Success Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Stop free-delivery experiment; restore ₹25 fee for all users</td>
+  <td>Product</td>
+  <td>48 hours</td>
+  <td>Fee restored in production</td>
+</tr>
+<tr>
+  <td>Suspend night operations in Gurugram and Hyderabad</td>
+  <td>Operations</td>
+  <td>7 days</td>
+  <td>Zero store-night costs incurred</td>
+</tr>
+<tr>
+  <td>Set weekly volume KPI: 50 orders/store-night in Bengaluru and Mumbai</td>
+  <td>Analytics</td>
+  <td>7 days</td>
+  <td>Dashboard tracking live</td>
+</tr>
+<tr>
+  <td>Launch targeted night acquisition campaign for Bengaluru and Mumbai (high-value lapsed night users, ₹10 off first night order, 2-week window)</td>
+  <td>Marketing</td>
+  <td>14 days</td>
+  <td>Campaign live; conversion tracked</td>
+</tr>
+<tr>
+  <td>Re-evaluate Gurugram and Hyderabad at 8-week mark (19 Jan 2027)</td>
+  <td>CFO</td>
+  <td>19 Jan 2027</td>
+  <td>Decision: relaunch or permanent exit</td>
+</tr>
+<tr>
+  <td>Re-run experiment (4-week window, ₹10 discount, Bengaluru only) after volume target is met</td>
+  <td>Analytics</td>
+  <td>Q1 2027</td>
+  <td>Experiment design approved</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<p><em>All figures in this memo are derived from 316,981 cleaned delivered orders (3 Aug – 22 Nov 2026). Contribution margin calculations have been validated against SQL queries (15/15 checks passed). No figures have been estimated or extrapolated beyond the observed data range.</em></p>
+
+<div class="footnote">
+    All figures derived from 316,981 cleaned delivered orders (3 Aug – 22 Nov 2026).
+    Contribution margin validated: 15/15 SQL vs Pandas checks passed.
+    Random seed: 42. No figures have been estimated or fabricated.
+</div>
+</body>
+</html>

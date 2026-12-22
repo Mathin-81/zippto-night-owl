@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Audit and diagnostic scripts (validation tools, not submission deliverables)
+audit_check*.py
+audit_sql_files.py
+investigate*.py
+find_q*.py
+find_audit*.py
+verify_fix.py
+diag_arithmetic.py
+pipeline_trace.py
+build_eda_notebook.py
+build_experiment_notebook.py
+run_eda.py
+
+# Data – never commit processed or output files; raw is source of truth
+data/processed/
+data/quality/
+outputs/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
